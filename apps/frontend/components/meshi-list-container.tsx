@@ -291,15 +291,7 @@ export function MeshiListContainer({
                 ))}
               </div>
             </div>
-          ) : (
-            <div className="flex items-center gap-4 text-muted-soft">
-              <span className="h-px flex-1 bg-border-subtle" />
-              <p className="text-[10px] font-bold tracking-[0.18em]">
-                SCROLL TO DISCOVER MORE
-              </p>
-              <span className="h-px flex-1 bg-border-subtle" />
-            </div>
-          )}
+          ) : null}
         </div>
       )}
 

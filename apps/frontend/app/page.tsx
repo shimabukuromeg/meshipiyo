@@ -63,10 +63,7 @@ export default async function Home(props: HomePageProps) {
   return (
     <main className="min-h-screen bg-background">
       {!query && heroPhotos.length > 0 ? (
-        <HomePhotoHero
-          photos={heroPhotos}
-          totalCount={data.meshis.totalCount}
-        />
+        <HomePhotoHero photos={heroPhotos} />
       ) : (
         <section className="border-b border-border-subtle bg-card">
           <div className="mx-auto w-full max-w-content px-4 py-8 sm:px-6 lg:px-8">
@@ -78,20 +75,18 @@ export default async function Home(props: HomePageProps) {
               className="mt-6 max-w-xl"
               inputClassName="h-12 rounded-none border-x-0 border-t-0 border-b-border bg-transparent pl-9 pr-10 text-base shadow-none focus-visible:ring-0"
             />
-            <p className="mt-4 text-sm text-muted-warm">
-              地域から探すなら
+            <p className="mt-4 flex flex-wrap gap-x-4 text-sm">
               <Link
                 href="/municipalities"
-                className="ml-1 font-medium text-link underline-offset-4 hover:underline"
+                className="font-medium text-link underline-offset-4 hover:underline"
               >
                 沖縄のまち一覧
               </Link>
-              、店名で見るなら
               <Link
                 href="/meshis"
-                className="ml-1 font-medium text-link underline-offset-4 hover:underline"
+                className="font-medium text-link underline-offset-4 hover:underline"
               >
-                お店一覧へ →
+                お店一覧
               </Link>
             </p>
           </div>
@@ -99,10 +94,7 @@ export default async function Home(props: HomePageProps) {
       )}
 
       <div className="sticky top-0 z-40 border-y border-border-subtle bg-background/95 backdrop-blur-md">
-        <div className="mx-auto flex w-full max-w-content items-center gap-4 px-4 py-3 sm:px-6 lg:px-8">
-          <p className="hidden shrink-0 text-[11px] font-bold tracking-[0.18em] text-muted-olive sm:block">
-            FIND YOUR MEAL
-          </p>
+        <div className="mx-auto flex w-full max-w-content items-center px-4 py-3 sm:px-6 lg:px-8">
           <SearchInput
             initialQuery={query}
             className="ml-auto max-w-xl"
@@ -113,22 +105,9 @@ export default async function Home(props: HomePageProps) {
 
       <section className="mx-auto w-full max-w-content px-4 pb-20 pt-10 sm:px-6 sm:pb-24 sm:pt-16 lg:px-8">
         <div className="mb-8 border-b border-border-soft pb-6 sm:mb-10 sm:flex sm:items-end sm:justify-between">
-          <div>
-            <p className="mb-3 text-xs font-bold tracking-[0.2em] text-muted-olive">
-              {query ? 'SEARCH RESULTS' : 'DISCOVER'}
-            </p>
-            <h2 className="text-balance text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-4xl">
-              {query ? (
-                <>「{query}」の検索結果</>
-              ) : (
-                <>
-                  沖縄で見つける、
-                  <br className="sm:hidden" />
-                  今日の一軒。
-                </>
-              )}
-            </h2>
-          </div>
+          <h2 className="text-balance text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-4xl">
+            {query ? `「${query}」の検索結果` : '沖縄のお店'}
+          </h2>
           <p className="mt-4 text-sm text-muted-foreground sm:mt-0">
             {data.meshis.totalCount}件
           </p>
