@@ -12,11 +12,10 @@ export type HomeHeroPhoto = {
 
 type Props = {
   photos: HomeHeroPhoto[]
-  totalCount: number
   initialQuery?: string
 }
 
-export function HomePhotoHero({ photos, totalCount, initialQuery }: Props) {
+export function HomePhotoHero({ photos, initialQuery }: Props) {
   const displayTiles = photos
     .filter((photo) => isPresentMeshiValue(photo.imageUrl))
     .slice(0, 12)
@@ -36,10 +35,10 @@ export function HomePhotoHero({ photos, totalCount, initialQuery }: Props) {
                 alt={`${photo.storeName}の料理`}
                 fill
                 priority={index < 6}
-                className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                className="object-cover"
                 sizes="(max-width: 640px) 33vw, (max-width: 768px) 25vw, 16vw"
               />
-              <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/55 to-transparent px-2 pb-2 pt-8 opacity-0 transition-opacity duration-300 group-hover:opacity-100 sm:opacity-100 sm:from-black/45">
+              <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/55 to-transparent px-2 pb-2 pt-8 opacity-0 transition-opacity duration-150 group-hover:opacity-100 sm:opacity-100 sm:from-black/45">
                 <span className="line-clamp-2 text-[10px] font-bold leading-snug text-white sm:text-xs">
                   {photo.storeName}
                 </span>
@@ -60,29 +59,23 @@ export function HomePhotoHero({ photos, totalCount, initialQuery }: Props) {
           <h1 className="mt-5 max-w-xl text-balance text-3xl font-bold leading-tight tracking-tight text-white sm:text-5xl">
             今日のうまいを、沖縄で。
           </h1>
-          <p className="mt-3 max-w-lg text-sm leading-6 text-white/75 sm:text-base">
-            ご飯の写真から、気になる一軒を見つけよう。掲載
-            {totalCount.toLocaleString('ja-JP')}件。
-          </p>
           <div className="mt-6 max-w-xl rounded-none border border-white/25 bg-white/95 p-3 backdrop-blur-sm">
             <SearchInput
               initialQuery={initialQuery}
               inputClassName="h-12 rounded-none border-x-0 border-t-0 border-b-border bg-transparent pl-9 pr-10 text-base shadow-none focus-visible:ring-0"
             />
-            <p className="mt-3 px-1 text-xs text-muted-warm">
-              地域から探すなら
+            <p className="mt-3 flex flex-wrap gap-x-4 px-1 text-xs">
               <Link
                 href="/municipalities"
-                className="ml-1 font-medium text-link underline-offset-4 hover:underline"
+                className="font-medium text-link underline-offset-4 hover:underline"
               >
                 沖縄のまち一覧
               </Link>
-              、店名で見るなら
               <Link
                 href="/meshis"
-                className="ml-1 font-medium text-link underline-offset-4 hover:underline"
+                className="font-medium text-link underline-offset-4 hover:underline"
               >
-                お店一覧へ →
+                お店一覧
               </Link>
             </p>
           </div>

@@ -1,6 +1,5 @@
 'use client'
 
-import { MapPin, ParkingSquare } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { SaveMeshiButton } from '@/components/save-meshi-button'
@@ -59,7 +58,7 @@ export const MeshiCard = (props: Props) => {
         <Link href={`/meshi/${meshi.id}`} className="block h-full">
           {imageUrl && (
             <Image
-              className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.025]"
+              className="object-cover"
               fill
               src={imageUrl}
               alt={`${meshi.storeName}の料理`}
@@ -92,7 +91,7 @@ export const MeshiCard = (props: Props) => {
               href={`/municipality/${meshi.municipality.id}`}
               className="font-bold text-link hover:underline"
             >
-              {meshi.municipality.name} →
+              {meshi.municipality.name}
             </Link>
           ) : (
             <span className="font-medium text-muted-foreground">
@@ -115,11 +114,7 @@ export const MeshiCard = (props: Props) => {
 
         <div className="mt-3 flex flex-col gap-1.5">
           {parking && (
-            <p className="inline-flex items-center gap-1.5 text-xs font-medium text-foreground">
-              <ParkingSquare
-                aria-hidden="true"
-                className="size-3.5 text-link"
-              />
+            <p className="inline-flex items-center text-xs font-medium text-foreground">
               {parking}
             </p>
           )}
@@ -136,9 +131,8 @@ export const MeshiCard = (props: Props) => {
             href={mapUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-foreground hover:underline"
+            className="mt-4 inline-flex items-center text-xs font-medium text-foreground hover:underline"
           >
-            <MapPin className="size-3.5" />
             地図を見る
           </Link>
         )}
